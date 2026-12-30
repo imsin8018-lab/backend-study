@@ -1,0 +1,12 @@
+memos = []
+next_id = 1
+
+@app.post("/memos")
+def create_memo(memo: Memo):
+    global next_id
+    new_memo = {"id": next_id, "title": memo.title, "content": memo.content}
+    memos.append(new_memo)
+    next_id += 1
+    return new_memo
+
+    
