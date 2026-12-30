@@ -20,3 +20,4 @@ class Character:
         damage = random.randint(self.attack - 5, self.attack + 5)
         print(f"{self.name}의 공격! ({damage} 데미지")
         target.take_damage(damage)
+

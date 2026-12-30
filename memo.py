@@ -38,3 +38,14 @@ def delete_memo(memo_id: int):
             memos.remove(memo)
             return {"message":f"{memo_id}번 메모를 지웠어요"}
     raise HTTPException(status_code=404, detail="그런 메모는 없어요")
+
+
+@app.put("/memos/{memo_id}")
+def update_memo(memo_id: int, data: Memo):
+
+    for memo in memos:
+        if memo["id"] == memo_id:
+            memo["title"] = data.title
+            memo["content"] = data.content
+            return memo
+    raise HTTPException(status_code=404, detail="그런 메모는 없어요")
